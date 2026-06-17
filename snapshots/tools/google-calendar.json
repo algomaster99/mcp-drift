@@ -181,6 +181,20 @@
               },
               "type": "array"
             },
+            "availability": {
+              "description": "Optional. The availability setting for the event. Optional.",
+              "enum": [
+                "AVAILABILITY_UNSPECIFIED",
+                "AVAILABILITY_BUSY",
+                "AVAILABILITY_FREE"
+              ],
+              "type": "string",
+              "x-google-enum-descriptions": [
+                "Default value. Will be treated as BUSY.",
+                "The event blocks time on the calendar.",
+                "The event does not block time on the calendar (Free / Available)."
+              ]
+            },
             "colorId": {
               "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
               "type": "string"
@@ -282,7 +296,8 @@
               "type": "string"
             },
             "transparency": {
-              "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+              "deprecated": true,
+              "description": "Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
               "type": "string"
             },
             "updated": {
@@ -619,6 +634,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event. Optional.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -720,7 +749,8 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
@@ -1388,6 +1418,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event. Optional.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -1489,7 +1533,8 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
@@ -1941,6 +1986,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event. Optional.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -2042,7 +2101,8 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
@@ -2279,6 +2339,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event. Optional.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -2380,7 +2454,8 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
@@ -2626,6 +2701,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event. Optional.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -2727,7 +2816,8 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
