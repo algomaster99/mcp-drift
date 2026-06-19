@@ -15,7 +15,7 @@
           "type": "string"
         },
         "endTime": {
-          "description": "Optional. Upper bound (exclusive) for of the time window to search. Defaults to the end of time. Must be an ISO 8601 timestamp strictly greater than start_time. For example, 2026-06-03T10:00:00-07:00, 2026-06-03T10:00:00Z, or 2026-06-03T10:00:00. Milliseconds may be provided but are ignored.",
+          "description": "Optional. Upper bound (exclusive) for the time window to search. Defaults to the end of time. Must be an ISO 8601 timestamp strictly greater than start_time. For example, 2026-06-03T10:00:00-07:00, 2026-06-03T10:00:00Z, or 2026-06-03T10:00:00. Milliseconds may be provided but are ignored.",
           "type": "string"
         },
         "eventType": {
@@ -34,7 +34,7 @@
             "x-google-enum-descriptions": [
               "Will be treated as DEFAULT.",
               "A regular event. Default value.",
-              "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+              "An out-of-office event.",
               "A focus-time event.",
               "A working location event.",
               "A special all-day event with an annual recurrence.",
@@ -45,7 +45,7 @@
         },
         "eventTypeFilter": {
           "deprecated": true,
-          "description": "Optional. Deprecated: use event_type instead. The event types to return. Possible values are: * `default` - Regular events (default). * `outOfOffice` - Out of office events. * `focusTime` - Focus time events. * `workingLocation` - Working location events. * `birthday` - Birthday events. * `fromGmail` - Events from Gmail. If empty, only the following event types are returned: `default`, `outOfOffice`, `focusTime`, `fromGmail`",
+          "description": "Optional. Deprecated: use eventType instead. The event types to return. Possible values are: * `default` - Regular events (default). * `outOfOffice` - Out of office events. * `focusTime` - Focus time events. * `workingLocation` - Working location events. * `birthday` - Birthday events. * `fromGmail` - Events from Gmail. If empty, only the following event types are returned: `default`, `outOfOffice`, `focusTime`, `fromGmail`",
           "items": {
             "type": "string"
           },
@@ -90,7 +90,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -100,17 +100,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -118,21 +118,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -140,7 +140,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -181,6 +181,20 @@
               },
               "type": "array"
             },
+            "availability": {
+              "description": "Optional. The availability setting for the event.",
+              "enum": [
+                "AVAILABILITY_UNSPECIFIED",
+                "AVAILABILITY_BUSY",
+                "AVAILABILITY_FREE"
+              ],
+              "type": "string",
+              "x-google-enum-descriptions": [
+                "Default value. Will be treated as BUSY.",
+                "The event blocks time on the calendar.",
+                "The event does not block time on the calendar (Free / Available)."
+              ]
+            },
             "colorId": {
               "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
               "type": "string"
@@ -190,15 +204,17 @@
               "type": "string"
             },
             "created": {
-              "description": "Creation time of the event (as a ISO 8601 formatted timestamp). Read-only.",
+              "description": "Output only. Creation time of the event (as a ISO 8601 formatted timestamp).",
+              "readOnly": true,
               "type": "string"
             },
             "creator": {
               "$ref": "#/$defs/Principal",
-              "description": "The creator of the event. Read-only."
+              "description": "Output only. The creator of the event.",
+              "readOnly": true
             },
             "description": {
-              "description": "Description of the event. Can contain HTML. Optional.",
+              "description": "Optional. Description of the event. Can contain HTML.",
               "type": "string"
             },
             "end": {
@@ -220,7 +236,7 @@
               "x-google-enum-descriptions": [
                 "Will be treated as DEFAULT.",
                 "A regular event. Default value.",
-                "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+                "An out-of-office event.",
                 "A focus-time event.",
                 "A working location event.",
                 "A special all-day event with an annual recurrence.",
@@ -232,7 +248,8 @@
               "description": "Guest permissions for the event."
             },
             "htmlLink": {
-              "description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+              "description": "Output only. An absolute link to this event in the Google Calendar Web UI.",
+              "readOnly": true,
               "type": "string"
             },
             "id": {
@@ -240,12 +257,13 @@
               "type": "string"
             },
             "location": {
-              "description": "Geographic location of the event as free-form text. Optional.",
+              "description": "Optional. Geographic location of the event as free-form text.",
               "type": "string"
             },
             "organizer": {
               "$ref": "#/$defs/Principal",
-              "description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. Read-only."
+              "description": "Output only. The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True.",
+              "readOnly": true
             },
             "originalStartTime": {
               "$ref": "#/$defs/DateOrDateTime",
@@ -274,7 +292,7 @@
               "description": "The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance."
             },
             "status": {
-              "description": "Status of the event. Optional. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+              "description": "Optional. Status of the event. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
               "type": "string"
             },
             "summary": {
@@ -282,15 +300,17 @@
               "type": "string"
             },
             "transparency": {
-              "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+              "deprecated": true,
+              "description": "Optional. Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
               "type": "string"
             },
             "updated": {
-              "description": "Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change. Read-only.",
+              "description": "Output only. Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change.",
+              "readOnly": true,
               "type": "string"
             },
             "visibility": {
-              "description": "Visibility of the event. Optional. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
+              "description": "Optional. Visibility of the event. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
               "type": "string"
             },
             "workingLocationProperties": {
@@ -304,15 +324,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -329,7 +349,8 @@
               "type": "string"
             },
             "self": {
-              "description": "Whether this principal corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this principal corresponds to the calendar on which this copy of the event appears. The default is False.",
+              "readOnly": true,
               "type": "boolean"
             }
           },
@@ -358,7 +379,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -377,7 +398,8 @@
       },
       "properties": {
         "accessRole": {
-          "description": "The user's access role for this calendar. Read-only. Possible values are: * `none` - The user has no access. * `freeBusyReader` - The user has read access to free/busy information. * `reader` - The user has read access to the calendar. Private events will appear to users with reader access, but event details will be hidden. * `writer` - The user has read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible. * `owner` - The user has manager access to the calendar. This role has all of the permissions of the writer role with the additional ability to see and modify access levels of other users. Important: the owner role is different from the calendar's data owner. A calendar has a single data owner, but can have multiple users with owner role.",
+          "description": "Output only. The user's access role for this calendar. Possible values are: * `none` - The user has no access. * `freeBusyReader` - The user has read access to free/busy information. * `reader` - The user has read access to the calendar. Private events will appear to users with reader access, but event details will be hidden. * `writer` - The user has read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible. * `owner` - The user has manager access to the calendar. This role has all of the permissions of the writer role with the additional ability to see and modify access levels of other users. Important: the owner role is different from the calendar's data owner. A calendar has a single data owner, but can have multiple users with owner role.",
+          "readOnly": true,
           "type": "string"
         },
         "defaultReminders": {
@@ -454,7 +476,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -464,17 +486,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -482,21 +504,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -504,7 +526,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -533,15 +555,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -558,7 +580,8 @@
               "type": "string"
             },
             "self": {
-              "description": "Whether this principal corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this principal corresponds to the calendar on which this copy of the event appears. The default is False.",
+              "readOnly": true,
               "type": "boolean"
             }
           },
@@ -587,7 +610,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -619,6 +642,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -628,15 +665,17 @@
           "type": "string"
         },
         "created": {
-          "description": "Creation time of the event (as a ISO 8601 formatted timestamp). Read-only.",
+          "description": "Output only. Creation time of the event (as a ISO 8601 formatted timestamp).",
+          "readOnly": true,
           "type": "string"
         },
         "creator": {
           "$ref": "#/$defs/Principal",
-          "description": "The creator of the event. Read-only."
+          "description": "Output only. The creator of the event.",
+          "readOnly": true
         },
         "description": {
-          "description": "Description of the event. Can contain HTML. Optional.",
+          "description": "Optional. Description of the event. Can contain HTML.",
           "type": "string"
         },
         "end": {
@@ -658,7 +697,7 @@
           "x-google-enum-descriptions": [
             "Will be treated as DEFAULT.",
             "A regular event. Default value.",
-            "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+            "An out-of-office event.",
             "A focus-time event.",
             "A working location event.",
             "A special all-day event with an annual recurrence.",
@@ -670,7 +709,8 @@
           "description": "Guest permissions for the event."
         },
         "htmlLink": {
-          "description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+          "description": "Output only. An absolute link to this event in the Google Calendar Web UI.",
+          "readOnly": true,
           "type": "string"
         },
         "id": {
@@ -678,12 +718,13 @@
           "type": "string"
         },
         "location": {
-          "description": "Geographic location of the event as free-form text. Optional.",
+          "description": "Optional. Geographic location of the event as free-form text.",
           "type": "string"
         },
         "organizer": {
           "$ref": "#/$defs/Principal",
-          "description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. Read-only."
+          "description": "Output only. The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True.",
+          "readOnly": true
         },
         "originalStartTime": {
           "$ref": "#/$defs/DateOrDateTime",
@@ -712,7 +753,7 @@
           "description": "The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance."
         },
         "status": {
-          "description": "Status of the event. Optional. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+          "description": "Optional. Status of the event. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
           "type": "string"
         },
         "summary": {
@@ -720,15 +761,17 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Optional. Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
-          "description": "Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change. Read-only.",
+          "description": "Output only. Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change.",
+          "readOnly": true,
           "type": "string"
         },
         "visibility": {
-          "description": "Visibility of the event. Optional. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
+          "description": "Optional. Visibility of the event. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
           "type": "string"
         },
         "workingLocationProperties": {
@@ -769,7 +812,8 @@
           "description": "An entry in the user's calendar list. It stores the identifier of a calendar, which is an email address, along with additional metadata such as summary, default time zone, etc. Calendars can be shared with others. Primary calendars are owned by their associated user account, other calendars are owned by a single data owner.",
           "properties": {
             "description": {
-              "description": "Description of the calendar. Optional. Read-only.",
+              "description": "Output only. Description of the calendar.",
+              "readOnly": true,
               "type": "string"
             },
             "id": {
@@ -778,11 +822,13 @@
               "x-google-identifier": true
             },
             "summary": {
-              "description": "Title of the calendar. Read-only.",
+              "description": "Output only. Title of the calendar.",
+              "readOnly": true,
               "type": "string"
             },
             "timeZone": {
-              "description": "The time zone of the calendar. Optional. Read-only.",
+              "description": "Output only. The time zone of the calendar.",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -933,7 +979,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -946,17 +992,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -964,21 +1010,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -986,7 +1032,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -1000,15 +1046,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -1041,7 +1087,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -1069,7 +1115,7 @@
           "type": "boolean"
         },
         "attachments": {
-          "description": "Optional. File attachments for the event. Optional.",
+          "description": "Optional. File attachments for the event.",
           "items": {
             "$ref": "#/$defs/Attachment"
           },
@@ -1091,7 +1137,7 @@
           "type": "array"
         },
         "availability": {
-          "description": "Optional. Whether the event blocks time on the calendar. Optional.",
+          "description": "Optional. Whether the event blocks time on the calendar.",
           "enum": [
             "AVAILABILITY_UNSPECIFIED",
             "AVAILABILITY_BUSY",
@@ -1121,7 +1167,7 @@
           "type": "string"
         },
         "eventType": {
-          "description": "Optional. Type of the event. Optional. Possible values for creation are: * `DEFAULT` - Default event type. * `OUT_OF_OFFICE` - Out of office event type. * `FOCUS_TIME` - Focus time event type. * `WORKING_LOCATION` - Working location event type. * `BIRTHDAY` - Birthday event type.",
+          "description": "Optional. Type of the event. Possible values for creation are: * `DEFAULT` - Default event type. * `OUT_OF_OFFICE` - Out of office event type. * `FOCUS_TIME` - Focus time event type. * `WORKING_LOCATION` - Working location event type. * `BIRTHDAY` - Birthday event type.",
           "enum": [
             "EVENT_TYPE_UNSPECIFIED",
             "DEFAULT",
@@ -1135,7 +1181,7 @@
           "x-google-enum-descriptions": [
             "Will be treated as DEFAULT.",
             "A regular event. Default value.",
-            "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+            "An out-of-office event.",
             "A focus-time event.",
             "A working location event.",
             "A special all-day event with an annual recurrence.",
@@ -1148,7 +1194,7 @@
         },
         "guestPermissions": {
           "$ref": "#/$defs/GuestPermissions",
-          "description": "Optional. Guest permissions settings for this event. Optional."
+          "description": "Optional. Guest permissions settings for this event."
         },
         "location": {
           "description": "Optional. Geographic location of the event as free-form text.",
@@ -1202,7 +1248,7 @@
         },
         "workingLocationProperties": {
           "$ref": "#/$defs/WorkingLocationProperties",
-          "description": "Optional. Properties for working location events. Optional. Used only when `event_type` is `WORKING_LOCATION`."
+          "description": "Optional. Properties for working location events. Used only when `eventType` is `WORKING_LOCATION`."
         }
       },
       "required": [
@@ -1223,7 +1269,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -1233,17 +1279,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -1251,21 +1297,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -1273,7 +1319,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -1302,15 +1348,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -1327,7 +1373,8 @@
               "type": "string"
             },
             "self": {
-              "description": "Whether this principal corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this principal corresponds to the calendar on which this copy of the event appears. The default is False.",
+              "readOnly": true,
               "type": "boolean"
             }
           },
@@ -1356,7 +1403,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -1388,6 +1435,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -1397,15 +1458,17 @@
           "type": "string"
         },
         "created": {
-          "description": "Creation time of the event (as a ISO 8601 formatted timestamp). Read-only.",
+          "description": "Output only. Creation time of the event (as a ISO 8601 formatted timestamp).",
+          "readOnly": true,
           "type": "string"
         },
         "creator": {
           "$ref": "#/$defs/Principal",
-          "description": "The creator of the event. Read-only."
+          "description": "Output only. The creator of the event.",
+          "readOnly": true
         },
         "description": {
-          "description": "Description of the event. Can contain HTML. Optional.",
+          "description": "Optional. Description of the event. Can contain HTML.",
           "type": "string"
         },
         "end": {
@@ -1427,7 +1490,7 @@
           "x-google-enum-descriptions": [
             "Will be treated as DEFAULT.",
             "A regular event. Default value.",
-            "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+            "An out-of-office event.",
             "A focus-time event.",
             "A working location event.",
             "A special all-day event with an annual recurrence.",
@@ -1439,7 +1502,8 @@
           "description": "Guest permissions for the event."
         },
         "htmlLink": {
-          "description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+          "description": "Output only. An absolute link to this event in the Google Calendar Web UI.",
+          "readOnly": true,
           "type": "string"
         },
         "id": {
@@ -1447,12 +1511,13 @@
           "type": "string"
         },
         "location": {
-          "description": "Geographic location of the event as free-form text. Optional.",
+          "description": "Optional. Geographic location of the event as free-form text.",
           "type": "string"
         },
         "organizer": {
           "$ref": "#/$defs/Principal",
-          "description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. Read-only."
+          "description": "Output only. The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True.",
+          "readOnly": true
         },
         "originalStartTime": {
           "$ref": "#/$defs/DateOrDateTime",
@@ -1481,7 +1546,7 @@
           "description": "The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance."
         },
         "status": {
-          "description": "Status of the event. Optional. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+          "description": "Optional. Status of the event. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
           "type": "string"
         },
         "summary": {
@@ -1489,15 +1554,17 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Optional. Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
-          "description": "Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change. Read-only.",
+          "description": "Output only. Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change.",
+          "readOnly": true,
           "type": "string"
         },
         "visibility": {
-          "description": "Visibility of the event. Optional. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
+          "description": "Optional. Visibility of the event. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
           "type": "string"
         },
         "workingLocationProperties": {
@@ -1527,7 +1594,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -1540,17 +1607,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -1558,21 +1625,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -1580,7 +1647,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -1594,15 +1661,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -1661,7 +1728,7 @@
           "type": "boolean"
         },
         "availability": {
-          "description": "Optional. Whether the event blocks time on the calendar. Optional.",
+          "description": "Optional. Whether the event blocks time on the calendar.",
           "enum": [
             "AVAILABILITY_UNSPECIFIED",
             "AVAILABILITY_BUSY",
@@ -1700,7 +1767,7 @@
         },
         "guestPermissions": {
           "$ref": "#/$defs/GuestPermissions",
-          "description": "Optional. Guest permissions settings for this event. Optional."
+          "description": "Optional. Guest permissions settings for this event."
         },
         "location": {
           "description": "Optional. The new location of the event. Will not be updated if not set.",
@@ -1776,7 +1843,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -1786,17 +1853,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -1804,21 +1871,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -1826,7 +1893,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -1855,15 +1922,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -1880,7 +1947,8 @@
               "type": "string"
             },
             "self": {
-              "description": "Whether this principal corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this principal corresponds to the calendar on which this copy of the event appears. The default is False.",
+              "readOnly": true,
               "type": "boolean"
             }
           },
@@ -1909,7 +1977,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -1941,6 +2009,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -1950,15 +2032,17 @@
           "type": "string"
         },
         "created": {
-          "description": "Creation time of the event (as a ISO 8601 formatted timestamp). Read-only.",
+          "description": "Output only. Creation time of the event (as a ISO 8601 formatted timestamp).",
+          "readOnly": true,
           "type": "string"
         },
         "creator": {
           "$ref": "#/$defs/Principal",
-          "description": "The creator of the event. Read-only."
+          "description": "Output only. The creator of the event.",
+          "readOnly": true
         },
         "description": {
-          "description": "Description of the event. Can contain HTML. Optional.",
+          "description": "Optional. Description of the event. Can contain HTML.",
           "type": "string"
         },
         "end": {
@@ -1980,7 +2064,7 @@
           "x-google-enum-descriptions": [
             "Will be treated as DEFAULT.",
             "A regular event. Default value.",
-            "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+            "An out-of-office event.",
             "A focus-time event.",
             "A working location event.",
             "A special all-day event with an annual recurrence.",
@@ -1992,7 +2076,8 @@
           "description": "Guest permissions for the event."
         },
         "htmlLink": {
-          "description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+          "description": "Output only. An absolute link to this event in the Google Calendar Web UI.",
+          "readOnly": true,
           "type": "string"
         },
         "id": {
@@ -2000,12 +2085,13 @@
           "type": "string"
         },
         "location": {
-          "description": "Geographic location of the event as free-form text. Optional.",
+          "description": "Optional. Geographic location of the event as free-form text.",
           "type": "string"
         },
         "organizer": {
           "$ref": "#/$defs/Principal",
-          "description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. Read-only."
+          "description": "Output only. The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True.",
+          "readOnly": true
         },
         "originalStartTime": {
           "$ref": "#/$defs/DateOrDateTime",
@@ -2034,7 +2120,7 @@
           "description": "The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance."
         },
         "status": {
-          "description": "Status of the event. Optional. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+          "description": "Optional. Status of the event. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
           "type": "string"
         },
         "summary": {
@@ -2042,15 +2128,17 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Optional. Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
-          "description": "Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change. Read-only.",
+          "description": "Output only. Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change.",
+          "readOnly": true,
           "type": "string"
         },
         "visibility": {
-          "description": "Visibility of the event. Optional. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
+          "description": "Optional. Visibility of the event. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
           "type": "string"
         },
         "workingLocationProperties": {
@@ -2114,7 +2202,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -2124,17 +2212,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -2142,21 +2230,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -2164,7 +2252,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -2193,15 +2281,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -2218,7 +2306,8 @@
               "type": "string"
             },
             "self": {
-              "description": "Whether this principal corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this principal corresponds to the calendar on which this copy of the event appears. The default is False.",
+              "readOnly": true,
               "type": "boolean"
             }
           },
@@ -2247,7 +2336,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -2279,6 +2368,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -2288,15 +2391,17 @@
           "type": "string"
         },
         "created": {
-          "description": "Creation time of the event (as a ISO 8601 formatted timestamp). Read-only.",
+          "description": "Output only. Creation time of the event (as a ISO 8601 formatted timestamp).",
+          "readOnly": true,
           "type": "string"
         },
         "creator": {
           "$ref": "#/$defs/Principal",
-          "description": "The creator of the event. Read-only."
+          "description": "Output only. The creator of the event.",
+          "readOnly": true
         },
         "description": {
-          "description": "Description of the event. Can contain HTML. Optional.",
+          "description": "Optional. Description of the event. Can contain HTML.",
           "type": "string"
         },
         "end": {
@@ -2318,7 +2423,7 @@
           "x-google-enum-descriptions": [
             "Will be treated as DEFAULT.",
             "A regular event. Default value.",
-            "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+            "An out-of-office event.",
             "A focus-time event.",
             "A working location event.",
             "A special all-day event with an annual recurrence.",
@@ -2330,7 +2435,8 @@
           "description": "Guest permissions for the event."
         },
         "htmlLink": {
-          "description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+          "description": "Output only. An absolute link to this event in the Google Calendar Web UI.",
+          "readOnly": true,
           "type": "string"
         },
         "id": {
@@ -2338,12 +2444,13 @@
           "type": "string"
         },
         "location": {
-          "description": "Geographic location of the event as free-form text. Optional.",
+          "description": "Optional. Geographic location of the event as free-form text.",
           "type": "string"
         },
         "organizer": {
           "$ref": "#/$defs/Principal",
-          "description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. Read-only."
+          "description": "Output only. The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True.",
+          "readOnly": true
         },
         "originalStartTime": {
           "$ref": "#/$defs/DateOrDateTime",
@@ -2372,7 +2479,7 @@
           "description": "The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance."
         },
         "status": {
-          "description": "Status of the event. Optional. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+          "description": "Optional. Status of the event. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
           "type": "string"
         },
         "summary": {
@@ -2380,15 +2487,17 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Optional. Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
-          "description": "Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change. Read-only.",
+          "description": "Output only. Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change.",
+          "readOnly": true,
           "type": "string"
         },
         "visibility": {
-          "description": "Visibility of the event. Optional. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
+          "description": "Optional. Visibility of the event. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
           "type": "string"
         },
         "workingLocationProperties": {
@@ -2461,7 +2570,7 @@
               "type": "string"
             },
             "title": {
-              "description": "Optional. Attachment title. Optional.",
+              "description": "Optional. Attachment title.",
               "type": "string"
             }
           },
@@ -2471,17 +2580,17 @@
           "description": "An event attendee.",
           "properties": {
             "additionalGuests": {
-              "description": "Optional. Number of additional guests. Optional. The default is 0.",
+              "description": "Optional. Number of additional guests. The default is 0.",
               "format": "int32",
               "type": "integer"
             },
             "comment": {
-              "description": "Output only. The attendee's response comment. Optional. Read-only.",
+              "description": "Output only. The attendee's response comment.",
               "readOnly": true,
               "type": "string"
             },
             "displayName": {
-              "description": "Optional. The attendee's name. Optional.",
+              "description": "Optional. The attendee's name.",
               "type": "string"
             },
             "email": {
@@ -2489,21 +2598,21 @@
               "type": "string"
             },
             "id": {
-              "description": "Output only. The attendee's Profile ID. Optional. Read-only.",
+              "description": "Output only. The attendee's Profile ID.",
               "readOnly": true,
               "type": "string"
             },
             "optionalAttendee": {
-              "description": "Optional. Whether this is an optional attendee. Optional. The default is False.",
+              "description": "Optional. Whether this is an optional attendee. The default is False.",
               "type": "boolean"
             },
             "organizer": {
-              "description": "Output only. Whether the attendee is the organizer of the event. Read-only. The default is False.",
+              "description": "Output only. Whether the attendee is the organizer of the event. The default is False.",
               "readOnly": true,
               "type": "boolean"
             },
             "resource": {
-              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. Optional. The default is False.",
+              "description": "Optional. Whether the attendee is a resource. Can only be set when the attendee is added to the event for the first time. Subsequent modifications are ignored. The default is False.",
               "type": "boolean"
             },
             "responseStatus": {
@@ -2511,7 +2620,7 @@
               "type": "string"
             },
             "self": {
-              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this entry represents the calendar on which this copy of the event appears. The default is False.",
               "readOnly": true,
               "type": "boolean"
             }
@@ -2540,15 +2649,15 @@
           "description": "Guest permissions details.",
           "properties": {
             "guestsCanInviteOthers": {
-              "description": "Optional. Whether attendees other than the organizer can invite others to the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can invite others to the event.",
               "type": "boolean"
             },
             "guestsCanModify": {
-              "description": "Optional. Whether attendees other than the organizer can modify the event. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can modify the event.",
               "type": "boolean"
             },
             "guestsCanSeeGuests": {
-              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are. Optional.",
+              "description": "Optional. Whether attendees other than the organizer can see who the event's attendees are.",
               "type": "boolean"
             }
           },
@@ -2565,7 +2674,8 @@
               "type": "string"
             },
             "self": {
-              "description": "Whether this principal corresponds to the calendar on which this copy of the event appears. Read-only. The default is False.",
+              "description": "Output only. Whether this principal corresponds to the calendar on which this copy of the event appears. The default is False.",
+              "readOnly": true,
               "type": "boolean"
             }
           },
@@ -2594,7 +2704,7 @@
               "type": "string"
             },
             "type": {
-              "description": "Optional. The type of working location. Optional.",
+              "description": "Optional. The type of working location.",
               "enum": [
                 "WORKING_LOCATION_TYPE_UNSPECIFIED",
                 "HOME_OFFICE",
@@ -2626,6 +2736,20 @@
           },
           "type": "array"
         },
+        "availability": {
+          "description": "Optional. The availability setting for the event.",
+          "enum": [
+            "AVAILABILITY_UNSPECIFIED",
+            "AVAILABILITY_BUSY",
+            "AVAILABILITY_FREE"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Default value. Will be treated as BUSY.",
+            "The event blocks time on the calendar.",
+            "The event does not block time on the calendar (Free / Available)."
+          ]
+        },
         "colorId": {
           "description": "Event color ID (string `1`-`11`): * 1: Lavender * 2: Sage * 3: Grape * 4: Flamingo * 5: Banana * 6: Tangerine * 7: Peacock * 8: Graphite * 9: Blueberry * 10: Basil * 11: Tomato. In Google Calendar, event colors function as categories — settable per-event or per-series. Users may assign custom labels to colors in the web UI (e.g., `1:1s`, `Break`), but the API only exposes numeric IDs, not those labels. Only affects your own calendar view — each attendee controls their own event color.",
           "type": "string"
@@ -2635,15 +2759,17 @@
           "type": "string"
         },
         "created": {
-          "description": "Creation time of the event (as a ISO 8601 formatted timestamp). Read-only.",
+          "description": "Output only. Creation time of the event (as a ISO 8601 formatted timestamp).",
+          "readOnly": true,
           "type": "string"
         },
         "creator": {
           "$ref": "#/$defs/Principal",
-          "description": "The creator of the event. Read-only."
+          "description": "Output only. The creator of the event.",
+          "readOnly": true
         },
         "description": {
-          "description": "Description of the event. Can contain HTML. Optional.",
+          "description": "Optional. Description of the event. Can contain HTML.",
           "type": "string"
         },
         "end": {
@@ -2665,7 +2791,7 @@
           "x-google-enum-descriptions": [
             "Will be treated as DEFAULT.",
             "A regular event. Default value.",
-            "An out-of-office event.go/gemini-cli-mcp-servers#best-practices-for-tool-design",
+            "An out-of-office event.",
             "A focus-time event.",
             "A working location event.",
             "A special all-day event with an annual recurrence.",
@@ -2677,7 +2803,8 @@
           "description": "Guest permissions for the event."
         },
         "htmlLink": {
-          "description": "An absolute link to this event in the Google Calendar Web UI. Read-only.",
+          "description": "Output only. An absolute link to this event in the Google Calendar Web UI.",
+          "readOnly": true,
           "type": "string"
         },
         "id": {
@@ -2685,12 +2812,13 @@
           "type": "string"
         },
         "location": {
-          "description": "Geographic location of the event as free-form text. Optional.",
+          "description": "Optional. Geographic location of the event as free-form text.",
           "type": "string"
         },
         "organizer": {
           "$ref": "#/$defs/Principal",
-          "description": "The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True. Read-only."
+          "description": "Output only. The organizer of the event. If the organizer is also an attendee, this is indicated with a separate entry in attendees with the organizer field set to True.",
+          "readOnly": true
         },
         "originalStartTime": {
           "$ref": "#/$defs/DateOrDateTime",
@@ -2719,7 +2847,7 @@
           "description": "The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance."
         },
         "status": {
-          "description": "Status of the event. Optional. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
+          "description": "Optional. Status of the event. Possible values are: * `confirmed` - The event is confirmed. This is the default status. * `tentative` - The event is tentatively confirmed. * `cancelled` - The event is cancelled (deleted). The list method returns cancelled events only on incremental sync (when syncToken or updatedMin are specified) or if the showDeleted flag is set to true. The get method always returns them. A cancelled status represents two different states depending on the event type: 1. Cancelled exceptions of an uncancelled recurring event indicate that this instance should no longer be presented to the user. Clients should store these events for the lifetime of the parent recurring event.Cancelled exceptions are only guaranteed to have values for the id, recurringEventId and originalStartTime fields populated. The other fields might be empty. 2. All other cancelled events represent deleted events. Clients should remove their locally synced copies. Such cancelled events will eventually disappear, so do not rely on them being available indefinitely. Deleted events are only guaranteed to have the id field populated. On the organizer's calendar, cancelled events continue to expose event details (summary, location, etc.) so that they can be restored (undeleted). Similarly, the events to which the user was invited and that they manually removed continue to provide details. However, incremental sync requests with showDeleted set to false will not return these details. If an event changes its organizer (for example via the move operation) and the original organizer is not on the attendee list, it will leave behind a cancelled event where only the id field is guaranteed to be populated.",
           "type": "string"
         },
         "summary": {
@@ -2727,15 +2855,17 @@
           "type": "string"
         },
         "transparency": {
-          "description": "Whether the event blocks time on the calendar. Optional. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
+          "deprecated": true,
+          "description": "Optional. Deprecated: use `availability` instead. Whether the event blocks time on the calendar. Possible values are: * `opaque` - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI. * `transparent` - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.",
           "type": "string"
         },
         "updated": {
-          "description": "Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change. Read-only.",
+          "description": "Output only. Last modification time of the main event data (as a ISO 8601 formatted timestamp). Updating event reminders will not cause this to change.",
+          "readOnly": true,
           "type": "string"
         },
         "visibility": {
-          "description": "Visibility of the event. Optional. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
+          "description": "Optional. Visibility of the event. Possible values are: * `default` - Uses the default visibility for events on the calendar. This is the default value. * `public` - The event is public and event details are visible to all readers of the calendar. * `private` - The event is private and only event attendees may view event details. * `confidential` - The event is private. This value is provided for compatibility reasons.",
           "type": "string"
         },
         "workingLocationProperties": {
