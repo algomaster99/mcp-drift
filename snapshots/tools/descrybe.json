@@ -16,6 +16,96 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "analyze_legal_question"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "clarifying_questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -63,6 +153,134 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "search_cases_by_concept"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "summary_text": {
+              "type": "string"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "case_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "citation": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "snippet": {
+                    "type": "string"
+                  },
+                  "why_relevant": {
+                    "type": "string"
+                  },
+                  "research_value": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "treatment": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -103,6 +321,130 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "search_laws_and_rules"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "summary_text": {
+              "type": "string"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "citation": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "matched_chunk_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "passages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -131,6 +473,134 @@
         "term"
       ],
       "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "search_case_text"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "summary_text": {
+              "type": "string"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "case_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "citation": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "snippet": {
+                    "type": "string"
+                  },
+                  "why_relevant": {
+                    "type": "string"
+                  },
+                  "research_value": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "treatment": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
     },
     "annotations": {
       "readOnlyHint": true,
@@ -181,6 +651,207 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "find_case_from_reference"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "match_state": {
+              "type": "string"
+            },
+            "resolved": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "why_relevant": {
+                  "type": "string"
+                },
+                "research_value": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "treatment": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "case": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "why_relevant": {
+                  "type": "string"
+                },
+                "research_value": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "treatment": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "case_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "citation": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "snippet": {
+                    "type": "string"
+                  },
+                  "why_relevant": {
+                    "type": "string"
+                  },
+                  "research_value": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "treatment": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "ambiguity_reason": {
+              "type": "string"
+            },
+            "blocking_state": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -225,6 +896,149 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "extract_case_references"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "summary_text": {
+              "type": "string"
+            },
+            "reference_count": {
+              "type": "integer"
+            },
+            "occurrence_count_total": {
+              "type": "integer"
+            },
+            "references": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "display_reference": {
+                    "type": "string"
+                  },
+                  "resolve_reference": {
+                    "type": "string"
+                  },
+                  "occurrence_count": {
+                    "type": "integer"
+                  },
+                  "raw_citations_seen": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "first_excerpt": {
+                    "type": "string"
+                  },
+                  "excerpts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "resolution": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "treatment": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "resolution_summary": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "treatment_summary": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -253,6 +1067,113 @@
         "case_id"
       ],
       "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "get_case_summary"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "summary_type": {
+              "type": "string"
+            },
+            "simplified_requested": {
+              "type": "boolean"
+            },
+            "simplified_available": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
     },
     "annotations": {
       "readOnlyHint": true,
@@ -283,6 +1204,189 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "get_case_passages"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            },
+            "focus": {
+              "type": "string"
+            },
+            "passages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rank": {
+                    "type": "integer"
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "heading": {
+                    "type": "string"
+                  },
+                  "passage_text": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "chunks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rank": {
+                    "type": "integer"
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "heading": {
+                    "type": "string"
+                  },
+                  "passage_text": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "chunks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "matches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "rank": {
+                    "type": "integer"
+                  },
+                  "score": {
+                    "type": "number"
+                  },
+                  "heading": {
+                    "type": "string"
+                  },
+                  "passage_text": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "chunks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -306,6 +1410,167 @@
         "case_id"
       ],
       "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "get_case_details"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            },
+            "case": {
+              "type": "object",
+              "properties": {
+                "case_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "why_relevant": {
+                  "type": "string"
+                },
+                "research_value": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "treatment": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "opinions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "opinion_type": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "summary_availability": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "treatment_summary": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "treatment": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "match_state": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
     },
     "annotations": {
       "readOnlyHint": true,
@@ -335,6 +1600,115 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "check_case_status"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            },
+            "treatment": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "treatment_status": {
+              "type": "string"
+            },
+            "treatment_signal": {
+              "type": "string"
+            },
+            "indicator": {
+              "type": "string"
+            },
+            "authority_weight": {
+              "type": "string"
+            },
+            "authority_weight_label": {
+              "type": "string"
+            },
+            "caution_level": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -358,6 +1732,134 @@
         "case_id"
       ],
       "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "find_cases_that_cite"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "summary_text": {
+              "type": "string"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "case_id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "citation": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "snippet": {
+                    "type": "string"
+                  },
+                  "why_relevant": {
+                    "type": "string"
+                  },
+                  "research_value": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "treatment": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
     },
     "annotations": {
       "readOnlyHint": true,
@@ -388,6 +1890,129 @@
       ],
       "additionalProperties": false
     },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "verify_quote"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            },
+            "found": {
+              "type": "boolean"
+            },
+            "match_state": {
+              "type": "string"
+            },
+            "matched_text": {
+              "type": "string"
+            },
+            "excerpt": {
+              "type": "string"
+            },
+            "pinpoint": {
+              "type": "string"
+            },
+            "matched_opinion": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "opinion_type": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -411,6 +2036,123 @@
         "case_id"
       ],
       "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "const": "get_case_pdf"
+            },
+            "status": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "needed_input": {
+              "type": "string"
+            },
+            "asset": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "pdf_url": {
+                  "type": "string"
+                },
+                "download_url": {
+                  "type": "string"
+                },
+                "case_id": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            },
+            "url": {
+              "type": "string"
+            },
+            "pdf_url": {
+              "type": "string"
+            },
+            "download_url": {
+              "type": "string"
+            },
+            "case_id": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "answer_type": {
+                "type": "string"
+              },
+              "selected_value_type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": true
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
     },
     "annotations": {
       "readOnlyHint": false,
