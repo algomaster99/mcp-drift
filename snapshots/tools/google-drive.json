@@ -561,13 +561,17 @@
       "openWorldHint": false,
       "readOnlyHint": true
     },
-    "description": "Call this tool to fetch a natural language representation of a Drive file.\n\nThe file content may be incomplete for very large files. The text representation will change over time, so don't make assumptions about the particular format of the text returned by this tool.\n\nSupported Mime Types:\n\n - `application/vnd.google-apps.document` \n - `application/vnd.google-apps.presentation` \n - `application/vnd.google-apps.spreadsheet` \n - `application/pdf` \n - `application/msword` \n - `application/vnd.openxmlformats-officedocument.wordprocessingml.document` \n - `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` \n - `application/vnd.openxmlformats-officedocument.presentationml.presentation` \n - `application/vnd.oasis.opendocument.spreadsheet` \n - `application/vnd.oasis.opendocument.presentation` \n - `application/x-vnd.oasis.opendocument.text` \n - `image/png` \n - `image/jpeg` \n - `image/jpg` \n\nIf the file is not found, try using other tools like `search_files` to find the file the user is requesting using keywords.\n",
+    "description": "Call this tool to fetch a natural language representation of a Drive file, and optionally, its comments.\n\nThe file content may be incomplete for very large files. The text representation will change over time, so don't make assumptions about the particular format of the text returned by this tool.If supported, comment tags will be included in the content.\n\nSupported Mime Types:\n\n - `application/vnd.google-apps.document` \n - `application/vnd.google-apps.presentation` \n - `application/vnd.google-apps.spreadsheet` \n - `application/pdf` \n - `application/msword` \n - `application/vnd.openxmlformats-officedocument.wordprocessingml.document` \n - `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` \n - `application/vnd.openxmlformats-officedocument.presentationml.presentation` \n - `application/vnd.oasis.opendocument.spreadsheet` \n - `application/vnd.oasis.opendocument.presentation` \n - `application/x-vnd.oasis.opendocument.text` \n - `image/png` \n - `image/jpeg` \n - `image/jpg` \n\nIf the file is not found, try using other tools like `search_files` to find the file the user is requesting using keywords.\n",
     "inputSchema": {
-      "description": "Request to read file content.",
+      "description": "Request to read file content with support for fetching comments.",
       "properties": {
         "fileId": {
           "description": "Required. The ID of the file to retrieve.",
           "type": "string"
+        },
+        "includeComments": {
+          "description": "Whether to include comments in the response. Comments will be inlined in the text content of the file with a mapping to the comment threads.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -577,11 +581,93 @@
     },
     "name": "read_file_content",
     "outputSchema": {
+      "$defs": {
+        "CommentThread": {
+          "description": "A thread of comments on a file.",
+          "properties": {
+            "commentId": {
+              "description": "The id of the comment thread. This is the same id as the initial comment.",
+              "type": "string"
+            },
+            "headPost": {
+              "$ref": "#/$defs/Post",
+              "description": "The first post in the comment thread."
+            },
+            "replies": {
+              "description": "The replies to the first post in the comment thread.",
+              "items": {
+                "$ref": "#/$defs/Post"
+              },
+              "type": "array"
+            },
+            "status": {
+              "description": "The status of the comment thread.",
+              "enum": [
+                "STATUS_UNSPECIFIED",
+                "OPEN",
+                "RESOLVED"
+              ],
+              "type": "string",
+              "x-google-enum-descriptions": [
+                "",
+                "",
+                ""
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "Post": {
+          "description": "A post on a comment thread.",
+          "properties": {
+            "authorName": {
+              "description": "The name of the author of the post.",
+              "type": "string"
+            },
+            "content": {
+              "description": "The content of the post.",
+              "type": "string"
+            },
+            "modifiedTime": {
+              "description": "The time that the post was last modified.",
+              "format": "date-time",
+              "type": "string"
+            },
+            "postId": {
+              "description": "The id of the post.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
       "description": "Response to read file content.",
       "properties": {
+        "commentsNotSupported": {
+          "description": "Whether returning comments is supported for this file. Only present if include_comments is true in the request and comments are not supported.",
+          "type": "boolean"
+        },
+        "contentAnchoredComments": {
+          "description": "Comment threads referenced in the returned file_content.",
+          "items": {
+            "$ref": "#/$defs/CommentThread"
+          },
+          "type": "array"
+        },
         "fileContent": {
-          "description": "Drive file content returned in text format.",
+          "description": "Drive file content returned in text format. May be empty if the file is not supported for text formatting. Can include comment references if include_comments is true in the request.",
           "type": "string"
+        },
+        "textFormattingNotSupported": {
+          "description": "Whether text formatting is supported for this file. If true, file_content will be empty.",
+          "type": "boolean"
+        },
+        "unanchoredComments": {
+          "description": "Comment threads that could not be anchored to specific content in the returned file.",
+          "items": {
+            "$ref": "#/$defs/CommentThread"
+          },
+          "type": "array"
         }
       },
       "type": "object"
