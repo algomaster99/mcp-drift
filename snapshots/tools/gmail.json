@@ -149,7 +149,7 @@
       "readOnlyHint": false,
       "title": "Lists draft emails from the authenticated user's Gmail account."
     },
-    "description": "Lists draft emails from the authenticated user's Gmail account.\n\nThis tool can filter drafts based on a query string and supports pagination. It returns a list of drafts, including their IDs and subjects. `page_token` can be used to paginate the results. To retrieve subsequent pages of results, use the `page_token` returned in the previous response. \n",
+    "description": "Lists draft emails from the authenticated user's Gmail account.\n\nThis tool can filter drafts based on a query string and supports pagination. It returns a list of drafts, including their IDs and subjects (unless `view` is set to `DRAFT_VIEW_METADATA_ONLY`). `page_token` can be used to paginate the results. To retrieve subsequent pages of results, use the `page_token` returned in the previous response.\n\nThe `view` parameter controls which fields are populated in the response. By default (or with `DRAFT_VIEW_FULL`), it returns full content. Use `DRAFT_VIEW_METADATA_ONLY` to exclude sensitive content like subject and body. \n",
     "inputSchema": {
       "description": "Request message for ListDrafts RPC.",
       "properties": {
@@ -165,6 +165,20 @@
         "query": {
           "description": "Examples: \"subject:OneMCP Update\" \"from:gduser1@workspacesamples.dev\" \"to:gduser2@workspacesamples.dev AND newer_than:7d\" \"project proposal has:attachment\" \"is:unread\" A space or a dash (`-`) will separate a number while a dot (`.`) will be a decimal. For example, `01.2047-100` is considered two numbers: `01.2047` and `100`. Note: If we want to ensure all drafts for the query are returned, we can paginate the results by making repeated calls to the tool until the response contains an empty list of drafts.",
           "type": "string"
+        },
+        "view": {
+          "description": "Optional. Controls the fields populated for drafts in the draft list.",
+          "enum": [
+            "DRAFT_VIEW_UNSPECIFIED",
+            "DRAFT_VIEW_METADATA_ONLY",
+            "DRAFT_VIEW_FULL"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Maps to DRAFT_VIEW_FULL for backward compatibility.",
+            "Metadata only: does not include subject, plaintext_body, html_body.",
+            "Metadata + UGC (Default behavior)."
+          ]
         }
       },
       "type": "object"
@@ -249,7 +263,7 @@
       "readOnlyHint": true,
       "title": "Retrieves a specific email thread from the authenticated user's Gmail account."
     },
-    "description": "Retrieves a specific email thread from the authenticated user's Gmail account, including a list of its messages.\n",
+    "description": "Retrieves a specific email thread from the authenticated user's Gmail account, including a list of its messages.\n\nThe `message_format` parameter controls the format of the messages returned. By default (or with `FULL_CONTENT`), it returns the full content of messages. Use `MINIMAL` to include only subject and snippet (excluding body). Use `METADATA_ONLY` to exclude subject, snippet, body, and attachment filenames. \n",
     "inputSchema": {
       "description": "Request message for GetThread RPC.",
       "properties": {
@@ -258,13 +272,15 @@
           "enum": [
             "MESSAGE_FORMAT_UNSPECIFIED",
             "MINIMAL",
-            "FULL_CONTENT"
+            "FULL_CONTENT",
+            "METADATA_ONLY"
           ],
           "type": "string",
           "x-google-enum-descriptions": [
             "Defaults to FULL_CONTENT.",
             "Returns message snippets and key headers (Subject, From, To, Cc, Date).",
-            "Returns all information in \"MINIMAL\" plus the full body content of each message."
+            "Returns all information in \"MINIMAL\" plus the full body content of each message.",
+            "Metadata only: does not include subject, snippet, body, attachment filenames."
           ]
         },
         "threadId": {
@@ -393,7 +409,7 @@
       "readOnlyHint": true,
       "title": "Searches for email threads from the authenticated user's Gmail account."
     },
-    "description": "Lists email threads from the authenticated user's Gmail account.\n\nThis tool can filter threads based on a query string and supports pagination. It returns a list of threads, including their IDs and related messages. Each related message contains details like a snippet of the message body, the subject, the sender, the recipients etc. Note that the full message bodies are not returned by this tool; use the 'get_thread' tool with a thread ID to fetch the full message body if needed. Threads with excluded criteria may still appear in the results. This occurs because Gmail identifies matching messages first. For example, if you search for -is:starred, Gmail will find an entire thread if it contains at least one unstarred message, even if other emails in that same conversation are starred.\n",
+    "description": "Lists email threads from the authenticated user's Gmail account.\n\nThis tool can filter threads based on a query string and supports pagination. It returns a list of threads, including their IDs and related messages. Each related message contains details like a snippet of the message body, the subject, the sender, the recipients etc. The `view` parameter controls which fields are populated in the related messages. By default (or with `THREAD_VIEW_MINIMAL`), it includes subject and snippet. Use `THREAD_VIEW_METADATA_ONLY` to exclude subject and snippet. Note that the full message bodies are not returned by this tool; use the 'get_thread' tool with a thread ID to fetch the full message body if needed. Threads with excluded criteria may still appear in the results. This occurs because Gmail identifies matching messages first. For example, if you search for -is:starred, Gmail will find an entire thread if it contains at least one unstarred message, even if other emails in that same conversation are starred.\n",
     "inputSchema": {
       "description": "Request message for SearchThreads RPC.",
       "properties": {
@@ -413,6 +429,20 @@
         "query": {
           "description": "Optional. A query string to filter the threads. Natural language queries must be pre-converted into Gmail syntax queries to use this tool. If omitted, all threads (excluding spam and trash by default) are listed. Supported Operators by Category: Sender \u0026 Recipient: from: - Sent from a specific person. to: - Sent to a specific person. cc: - Specific people in Cc. bcc: - Specific people in Bcc. deliveredto: - Delivered to a specific address. list: - From a specific mailing list. Time \u0026 Date: after:YYYY/MM/DD / newer:YYYY/MM/DD - Received after a date. before:YYYY/MM/DD / older:YYYY/MM/DD - Received before a date. older_than: - Older than a duration (e.g., 1y, 2d). newer_than: - Newer than a duration. Content: subject: - Words in the subject line. has: - Has specific content types (attachment, drive, youtube, document). filename: - Attachment with a specific name or type. \"\" - Search for an exact word or phrase. (e.g., \"holiday\", \"holiday vacation\"). + - Match a word exactly. (e.g., +holiday, +unicorn) rfc822msgid: - Specific message ID header. AROUND - Find words near each other (e.g., holiday AROUND 10 vacation). Labels \u0026 Categories: label: - Under a specific label. The tool accepts label IDs, not display names. Use the list_labels tool to get the ID. category: - In a category (primary, social, promotions, updates, forums, reservations, purchases). in: - Search in specific labels (archive, snoozed, trash, sent, inbox). E.g., `in:trash`, `in:inbox`. Archived and sent messages are included by default; use `-in:archive` and `-in:sent` to exclude them. Drafts are explicitly excluded by default by the tool. Use `in:inbox` to restrict search to the inbox only. has:userlabels - Has any user labels. has:nouserlabels - Does not have any user labels. has:*-star - Specific star colors (if enabled, e.g., has:yellow-star). in:draft - Search in drafts. -in:draft means exclude drafts from the search results. in:sent - Search in sent messages. in:anywhere - Search in all folders (including spam and trash). Status: is: - Search by status (important, starred, unread, read, muted). Size: size: - Specific size in bytes. larger: / smaller: - Larger or smaller than a size (e.g., 10M for 10 MB). Logic \u0026 Grouping: AND - Match all criteria (default behavior). OR or { } - Match one or more criteria (e.g., from:amy OR from:david, {from:amy from:david}). - (minus) - Exclude criteria (e.g., -movie). ( ) - Group multiple search terms (e.g., subject:(dinner film)). Examples: \"subject:OneMCP Update\" \"from:user@example.com\" \"to:user2@example.com AND newer_than:7d\" \"project proposal has:attachment\" \"is:unread -in:draft\"",
           "type": "string"
+        },
+        "view": {
+          "description": "Optional. Controls the fields populated for threads in the thread list.",
+          "enum": [
+            "THREAD_VIEW_UNSPECIFIED",
+            "THREAD_VIEW_METADATA_ONLY",
+            "THREAD_VIEW_MINIMAL"
+          ],
+          "type": "string",
+          "x-google-enum-descriptions": [
+            "Maps to DRAFT_VIEW_FULL for backward compatibility.",
+            "Metadata only: does not include subject, plaintext_body, html_body.",
+            "Minimal: includes subject and snippet, but no body."
+          ]
         }
       },
       "type": "object"
